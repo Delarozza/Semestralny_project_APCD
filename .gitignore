@@ -1,2 +1,4 @@
 Wildfire_Dataset.csv/
 wildlife_all_mammals_observations.csv/
+artifacts/data/
+__pycache__/

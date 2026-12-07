@@ -1,33 +1,38 @@
-# APCD — семестровый проект
+# APCD — semestralny projekt
 
-Изучаем связь лесных пожаров с пространственным распределением и активностью животных на Тихоокеанском Северо-Западе. Сравниваем ConvLSTM и GConvLSTM при разных погодных условиях и характеристиках пожаров.
+Skumame suvislost lesnych poziarov s priestorovym rozlozenim a zaznamenanou aktivitou cicavcov na pacifickom severozapade. Porovnavame ConvLSTM a GConvLSTM pri roznych poveternostnych a poziarnych podmienkach.
 
-## Распределение работы
+## Rozdelenie prace
 
-Конкретных исполнителей команда согласует перед началом. Ниже указаны роли и ожидаемые результаты.
-
-| Роль | Задачи | Результат |
+| Rola | Ulohy na GitHube | Vystup |
 | --- | --- | --- |
-| A · Данные и анализ | [APCD-01](https://github.com/Delarozza/Semestralny_project_APCD/issues/1), [APCD-02](https://github.com/Delarozza/Semestralny_project_APCD/issues/3), [APCD-03](https://github.com/Delarozza/Semestralny_project_APCD/issues/4) | Аудит CSV, предложение по целевой переменной, подготовка данных, общая сетка и разбиения, карта покрытия и временные графики |
-| B · ConvLSTM и обучение | [APCD-04](https://github.com/Delarozza/Semestralny_project_APCD/issues/2), [APCD-05](https://github.com/Delarozza/Semestralny_project_APCD/issues/5), [APCD-06](https://github.com/Delarozza/Semestralny_project_APCD/issues/6) | Общий формат данных и прогнозов, простая базовая модель, ConvLSTM, конфигурации и инструкция по запуску |
-| C · GConvLSTM и оценка | [APCD-07](https://github.com/Delarozza/Semestralny_project_APCD/issues/7), [APCD-08](https://github.com/Delarozza/Semestralny_project_APCD/issues/8), [APCD-09](https://github.com/Delarozza/Semestralny_project_APCD/issues/9) | Граф ячеек, GConvLSTM, сравнение моделей и сборка итогового отчёта |
+| A · Data a analyza | [APCD-01](https://github.com/Delarozza/Semestralny_project_APCD/issues/1), [APCD-02](https://github.com/Delarozza/Semestralny_project_APCD/issues/3), [APCD-03](https://github.com/Delarozza/Semestralny_project_APCD/issues/4) | Audit CSV, navrh cielovej premennej, spolocna mriezka, casove rozdelenie dat, mapa pokrytia a casove grafy |
+| B · ConvLSTM a trenovanie | [APCD-04](https://github.com/Delarozza/Semestralny_project_APCD/issues/2), [APCD-05](https://github.com/Delarozza/Semestralny_project_APCD/issues/5), [APCD-06](https://github.com/Delarozza/Semestralny_project_APCD/issues/6) | Spolocny format dat a predikcii, referencna predikcia, ConvLSTM, konfiguracie a navod na spustenie |
+| C · GConvLSTM a vyhodnotenie | [APCD-07](https://github.com/Delarozza/Semestralny_project_APCD/issues/7), [APCD-08](https://github.com/Delarozza/Semestralny_project_APCD/issues/8), [APCD-09](https://github.com/Delarozza/Semestralny_project_APCD/issues/9) | Graf buniek, GConvLSTM, porovnanie modelov a zostavenie zaverecnej spravy |
 
-## Порядок работы
+Tim si priradi konkretne roly. Kazdy napise cast spravy za svoju oblast. Zmeny prepajame s ulohami na GitHube a pred zlucenim ich overi dalsi clen timu.
 
-| Срок | Что должно быть готово |
+## Harmonogram
+
+| Termin | Vystup |
 | --- | --- |
-| 6–8 декабря | Распределить роли. A проверяет совпадение обоих CSV по месту и времени. Параллельно B и C согласуют общий формат и проверяют запуск моделей на небольших синтетических данных. После аудита команда фиксирует цель, сетку, временной шаг и горизонт прогноза. |
-| 9–10 декабря | Подготовить общую выборку и разбиения. Запустить базовую модель, ConvLSTM и GConvLSTM на небольшой порции реальных данных и сохранить прогнозы в одном формате. |
-| 11–13 декабря | Завершить первичный анализ и финальное обучение. Сравнить модели на одних тестовых примерах и построить графики. |
-| 14–15 декабря | Объединить разделы отчёта, повторить запуск из чистой копии репозитория и собрать пакет сдачи. |
-| 16 декабря | Резерв на загрузку и проверку сдачи. |
+| 6.–8. decembra | Rozdelit roly. A overi priestorovy a casovy prekryv dat. B a C dohodnu format a overia spustenie na syntetickych datach. Po audite tim potvrdi ciel, mriezku, casovy krok a horizont predikcie. |
+| 9.–10. decembra | Pripravit spolocnu vzorku a rozdelenie. Spustit referencnu predikciu, ConvLSTM aj GConvLSTM na malej vzorke realnych dat. |
+| 11.–13. decembra | Dokoncit analyzu a trenovanie. Porovnat modely na rovnakych testovacich prikladoch a pripravit grafy. |
+| 14.–15. decembra | Spojit casti spravy, overit spustenie z cistej kopie repozitara a pripravit odovzdanie. |
+| 16. decembra | Rezerva na nahratie a kontrolu odovzdania. |
 
-## Данные и правила сравнения
+## Priprava dat
 
-- В проекте два локальных файла. `Wildfire_Dataset.csv` содержит координаты, даты, отметки о пожарах и погодные признаки. `wildlife_all_mammals_observations.csv` содержит регистрации млекопитающих с координатами, временем и погодой. Сырые CSV храним локально.
-- Для аудита берём общий период 2019–2022 и проверяем покрытие по ячейкам и временным окнам. Количество регистраций можно проверить как показатель наблюдаемой активности. Оценка плотности требует сведений об усилии наблюдения, а анализ индивидуальных перемещений требует идентификаторов животных или траекторий. Если данных для нужной цели недостаточно, согласуем постановку с преподавателем до обучения.
-- Для обеих моделей используем одинаковые признаки, целевую переменную, горизонт, тестовые примеры и маски наблюдений. ConvLSTM получает пространственную сетку, а GConvLSTM — граф из тех же ячеек. Разбиваем данные временными блоками без пересечения окон и подбираем модели по валидационной выборке.
-- Сравниваем обе модели с простым базовым прогнозом. Показываем метрики в целом, отдельно по погоде и по доступным характеристикам пожаров. Указываем размер каждой группы. Для числовой цели используем MAE и RMSE.
+```bash
+python3 -m pip install -r requirements-data.txt
+python3 scripts/prepare_data.py
+```
 
-К сдаче готовим код, конфигурации, команды для воспроизведения, таблицы метрик, графики и отчёт с выводами и ограничениями.
+Skript spracuje lokalne CSV `Wildfire_Dataset.csv` a `wildlife_all_mammals_observations.csv`. V adresari `artifacts/data/` vytvori spolocny subor pre oba modely, casove rozdelenie, tabulky a grafy. [Audit a vysledky analyzy](docs/data_audit.md) · [Format dat pre modely](docs/data_contract.md)
 
+## Porovnanie modelov
+
+Pre oba modely pouzijeme rovnake priznaky, cielovu premennu, horizont, testovacie priklady a masku. ConvLSTM pracuje s mriezkou a GConvLSTM s grafom z tych istych buniek. Modely vyberame na validacnej mnozine. Vysledky modelov porovname aj s jednoduchou predikciou z posledneho tyzdna. Pre ciselny ciel uvedieme MAE a RMSE celkovo aj podla pocasia a dostupnych poziarnych podmienok. Pri kazdej skupine uvedieme pocet prikladov.
+
+Na odovzdanie pripravime kod, konfiguracie, prikazy na zopakovanie experimentov, tabulky metrik, grafy a spravu so zisteniami a obmedzeniami.
