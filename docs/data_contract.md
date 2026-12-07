@@ -37,3 +37,13 @@ Historicke priznaky zahrnaju pocet zaznamov, priznak a dostupnost poziaru, pocet
 | Testovacia | 03.01.2022–19.12.2022 |
 
 Prve styri tyzdne kazdeho bloku tvoria historiu. Vstupne ani cielove tyzdne sa medzi blokmi neprekryvaju. Priznaky z cieloveho tyzdna sa pouzivaju iba na spatne zoskupenie metrik. Cielova hodnota ostava v povodnych jednotkach.
+
+## Kontrola pripravenych dat
+
+Po vytvoreni predvolenych vystupov spustite:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Testy overia identifikatory a suradnice buniek, hranice a neprekryvanie casovych blokov, masky chybajucich hodnot a parametre standardizacie vypocitane iba zo vstupnych tyzdnov trenovacej mnoziny.
