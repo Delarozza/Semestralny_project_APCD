@@ -1,0 +1,3 @@
+# Spolocne zavislosti (priprava dat, referencna predikcia, export, testy).
+-r requirements-data.txt
+pyyaml>=6.0

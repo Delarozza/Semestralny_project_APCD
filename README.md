@@ -22,14 +22,51 @@ Tim si priradi konkretne roly. Kazdy napise cast spravy za svoju oblast. Zmeny p
 | 14.–15. decembra | Spojit casti spravy, overit spustenie z cistej kopie repozitara a pripravit odovzdanie. |
 | 16. decembra | Rezerva na nahratie a kontrolu odovzdania. |
 
+## Struktura repozitara
+
+```
+configs/        konfiguracie behov (YAML)
+docs/           audit dat, format dat a predikcii
+scripts/        prepare_data.py (realne data), smoke_cpu.py (kontrola spustenia)
+src/apcd/       data.py (okna), export.py (spolocny export a kontrola), synthetic.py
+tests/          testy formatu a pripravenych dat
+artifacts/      generovane vystupy (nie su v Gite)
+```
+
+Surove CSV, `artifacts/`, vahy modelov (`*.pt`, `*.pth`, `*.ckpt`) a subory `*.npz` sa do Gitu neukladaju. Vstupne CSV sa umiestnia do korena repozitara (pozri nizsie).
+
+## Instalacia
+
+Python 3.10 alebo novsi.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python3 -m pip install -r requirements.txt          # data, export, testy
+python3 -m pip install -r requirements-models.txt   # navyse modely (torch)
+```
+
 ## Priprava dat
 
 ```bash
-python3 -m pip install -r requirements-data.txt
 python3 scripts/prepare_data.py
 ```
 
 Skript spracuje lokalne CSV `Wildfire_Dataset.csv` a `wildlife_all_mammals_observations.csv`. V adresari `artifacts/data/` vytvori spolocny subor pre oba modely, casove rozdelenie, tabulky a grafy. [Audit a vysledky analyzy](docs/data_audit.md) · [Format dat pre modely](docs/data_contract.md)
+
+## Overenie spustenia na CPU (syntetika)
+
+Bez realnych dat a bez GPU:
+
+```bash
+python3 scripts/smoke_cpu.py --config configs/smoke.yaml
+python3 -m unittest discover -s tests -v
+```
+
+Skript vytvori maly synteticky dataset v rovnakom formate ako `prepare_data.py`, spusti referencnu predikciu (posledny tyzden), zapise `artifacts/smoke/predictions/*.csv` a skontroluje export. Vysledky syntetiky nie su vysledkami experimentu. Pre realne data nastavte v konfiguracii `data.synthetic: false`.
+
+## Export predikcii
+
+Kazdy model zapise tabulku `sample_id, target_time, cell_id, horizon, y_true, y_pred, mask` cez `apcd.export.build_predictions` a pred odovzdanim ju skontroluje cez `validate_predictions`. Podrobnosti su v [data_contract.md](docs/data_contract.md#export-predikcii).
 
 ## Porovnanie modelov
 

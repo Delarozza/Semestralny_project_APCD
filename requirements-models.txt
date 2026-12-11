@@ -1,0 +1,6 @@
+# Zavislosti trenovania modelov (APCD-05 az APCD-08). Pre CPU nainstalujte torch z CPU indexu:
+#   python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch>=2.2
+torch-geometric>=2.5
+torch-geometric-temporal>=0.54

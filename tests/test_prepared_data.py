@@ -10,6 +10,7 @@ import pandas as pd
 OUTPUT = Path(__file__).resolve().parents[1] / "artifacts/data"
 
 
+@unittest.skipUnless((OUTPUT / "dataset.npz").exists(), "spustite scripts/prepare_data.py")
 class PreparedDataTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
