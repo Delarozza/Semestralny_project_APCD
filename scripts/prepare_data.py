@@ -146,8 +146,15 @@ def analyze(cells, manifest, out):
     groups.to_csv(out / "fire_groups.csv")
     comparable = scored.reset_index()
     comparable["period"] = comparable.week.dt.to_period("M")
-    strata = comparable.groupby(["row", "col", "period", "fire"]).observations.mean().unstack()
-    pairs = strata.dropna()
+    strata = comparable.groupby(["row", "col", "period", "fire"]).observations.agg(
+        mean="mean", weeks="size",
+    ).unstack("fire")
+    columns = pd.MultiIndex.from_product([["mean", "weeks"], [0, 1]])
+    pairs = strata.reindex(columns=columns).dropna(subset=[("mean", 0), ("mean", 1)])
+    pairs.columns = ["mean_no", "mean_yes", "weeks_no", "weeks_yes"]
+    pairs = pairs.astype({"weeks_no": int, "weeks_yes": int})
+    pairs["difference_yes_minus_no"] = pairs.mean_yes - pairs.mean_no
+    pairs.to_csv(out / "matched_fire_comparison.csv")
     summary = {
         "windows": manifest.groupby("split").size().to_dict(),
         "target_cells_by_split": {
@@ -155,7 +162,7 @@ def analyze(cells, manifest, out):
             for name, group in manifest.groupby("split")
         },
         "paired_cell_months": len(pairs),
-        "paired_difference_in_mean_weekly_registrations": float((pairs[1] - pairs[0]).mean()) if len(pairs) else None,
+        "paired_difference_in_mean_weekly_registrations": float(pairs.difference_yes_minus_no.mean()) if len(pairs) else None,
     }
     yearly = comparable.assign(year=comparable.week.dt.year)
     yearly.groupby(["year", "fire"]).observations.agg(["size", "sum", "mean"]).to_csv(
@@ -171,6 +178,19 @@ def analyze(cells, manifest, out):
         ax.set(title=title, xlabel="Zemepisna dlzka", ylabel="Zemepisna sirka")
         fig.colorbar(plotted, ax=ax)
     fig.savefig(out / "coverage.png", dpi=150)
+    plt.close(fig)
+
+    difference = pairs.groupby(["row", "col"]).difference_yes_minus_no.mean()
+    difference = difference.reindex(spatial.index).unstack().to_numpy()
+    limit = max(float(pairs.difference_yes_minus_no.abs().max()), 0.1) if len(pairs) else 1
+    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+    colors = plt.get_cmap("RdBu_r").with_extremes(bad="lightgray")
+    plotted = ax.imshow(difference, origin="lower", extent=(west, east, south, north),
+                        aspect="auto", cmap=colors, vmin=-limit, vmax=limit)
+    ax.set(title="Porovnanie v rovnakej bunke a mesiaci",
+           xlabel="Zemepisna dlzka", ylabel="Zemepisna sirka")
+    fig.colorbar(plotted, ax=ax, label="Rozdiel zaznamov za tyzden (Yes minus No)")
+    fig.savefig(out / "matched_fire_map.png", dpi=150)
     plt.close(fig)
 
     weekly = cells.groupby("week").observations.sum()
