@@ -34,11 +34,28 @@ Krok 0,5° poskytuje najviac kombinacii bunka–tyzden s oboma zdrojmi a jemnejs
 
 V 811 kombinaciach bunky a kalendarneho mesiaca zaciatku tyzdna sa vyskytli oba typy tyzdnov. Pre kazdu kombinaciu sme vypocitali rozdiel priemerov (Yes minus No). Priemerny rozdiel je **+0,022 zaznamu za tyzden**. Vysledok je opisny a smer rozdielu sa medzi rokmi meni. Pocty zaznamov mozu ovplyvnit sezonnost, dostupnost miest, aktivita pozorovatelov aj pokrytie poziarneho zdroja.
 
-Skript uklada mapu `coverage.png`, casove rady `weekly_coverage.png`, porovnanie podla rokov `fire_groups_by_year.csv` a audit `audit.json` do `artifacts/data/`.
+### Casove a priestorove rozdiely
+
+| Rok podla zaciatku tyzdna | Len No · priemer (pocet buniek a tyzdnov) | Aspon jedno Yes · priemer (pocet buniek a tyzdnov) |
+| --- | ---: | ---: |
+| 2019 | 0,112 (3 353) | 0,074 (650) |
+| 2020 | 0,639 (4 257) | 0,709 (633) |
+| 2021 | 0,975 (3 704) | 0,926 (673) |
+| 2022 | 1,104 (3 182) | 1,241 (523) |
+
+Hodnoty su pocty zaznamov o cicavcoch na bunku a tyzden. Rok 2019 pokryva iba tyzdne od maja. Porovnanie v ramci rovnakej bunky a mesiaca obmedzuje rozdiely medzi lokalitami a castami roka. Pretrvavat mozu rozdiely v intenzite pozorovania a v dostupnosti uzemia pocas poziaru. Tabulky preto opisuju suvislost medzi priznakom poziaru a zaznamenanou aktivitou.
+
+Skript vytvara tieto vystupy v `artifacts/data/`:
+
+- `coverage.png` zobrazuje priestorove pokrytie oboch zdrojov.
+- `weekly_coverage.png` zobrazuje pocet zaznamov o cicavcoch v case a pocet buniek s poziarnymi datami podla priznaku Yes/No.
+- `matched_fire_map.png` zobrazuje pre kazdu bunku priemerny rozdiel Yes minus No za mesiace, v ktorych su zastupene obe podmienky. Siva oznacuje bunky bez takehoto mesiaca.
+- `matched_fire_comparison.csv` uvadza priemery a pocet tyzdnov pre obe podmienky za kazdu porovnatelnu kombinaciu bunky a mesiaca.
+- `fire_groups_by_year.csv` obsahuje rocne porovnanie a `audit.json` obsahuje suhrn auditu.
 
 ## Pracovna cielova premenna
 
-Predikujeme **pocet zaznamov o cicavcoch v bunke v nasledujucom tyzdni** na zaklade styroch predchadzajucich tyzdnov. Ciel vyjadruje zaznamenanu priestorovu aktivitu. Na odhad hustoty populacie treba poznat intenzitu pozorovania. Na analyzu pohybu jednotlivych zvierat treba trajektorie alebo identifikatory jedincov. S vyucujucim treba potvrdit, ci pracovna cielova premenna vyhovuje zadaniu a ake doplnujuce data su k dispozicii.
+Predikujeme **pocet zaznamov o cicavcoch v bunke v nasledujucom tyzdni** na zaklade styroch predchadzajucich tyzdnov. Ciel vyjadruje zaznamenanu priestorovu aktivitu. Na odhad hustoty populacie treba poznat intenzitu pozorovania. Na analyzu pohybu jednotlivych zvierat treba trajektorie alebo identifikatory jedincov. Pocet zaznamov pouzivame ako pracovny ukazovatel priestorovej aktivity v analyzach aj v oboch modeloch.
 
 | Mnozina | Predikovane tyzdne | Kombinacie pod maskou | S oznacenim Yes | Len No |
 | --- | ---: | ---: | ---: | ---: |

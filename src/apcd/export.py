@@ -73,3 +73,17 @@ def validate_predictions(frame: pd.DataFrame, dataset: Dataset, split: str) -> N
 
 def read_predictions(path) -> pd.DataFrame:
     return pd.read_csv(path, dtype={"sample_id": str, "target_time": str}).astype({"mask": bool})
+
+
+def check_same_rows(reference: pd.DataFrame, other: pd.DataFrame) -> None:
+    """Overi, ze dva exporty maju rovnake identifikatory, bunky, horizont, `y_true` a masku.
+
+    Porovnanie modelov je platne iba nad rovnakou mnozinou riadkov.
+    """
+    keys = ["sample_id", "target_time", "cell_id", "horizon", "mask"]
+    if len(reference) != len(other):
+        raise ValueError(f"Rozny pocet riadkov: {len(reference)} a {len(other)}")
+    if not reference[keys].equals(other[keys]):
+        raise ValueError("Exporty maju rozne sample_id, target_time, cell_id, horizon alebo mask")
+    if not np.allclose(reference.y_true, other.y_true):
+        raise ValueError("Exporty maju rozne y_true")

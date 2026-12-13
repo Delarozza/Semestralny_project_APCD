@@ -27,8 +27,10 @@ Tim si priradi konkretne roly. Kazdy napise cast spravy za svoju oblast. Zmeny p
 ```
 configs/        konfiguracie behov (YAML)
 docs/           audit dat, format dat a predikcii
-scripts/        prepare_data.py (realne data), smoke_cpu.py (kontrola spustenia)
-src/apcd/       data.py (okna), export.py (spolocny export a kontrola), synthetic.py
+scripts/        prepare_data.py (realne data), smoke_cpu.py (kontrola spustenia),
+                train_convlstm.py (ConvLSTM + referencia), package_experiment.py (ZIP experimentu)
+src/apcd/       data.py (okna), export.py (spolocny export a kontrola), synthetic.py,
+                convlstm.py (model), training.py (maskovana strata, kontroly, trenovanie)
 tests/          testy formatu a pripravenych dat
 artifacts/      generovane vystupy (nie su v Gite)
 ```
@@ -63,6 +65,18 @@ python3 -m unittest discover -s tests -v
 ```
 
 Skript vytvori maly synteticky dataset v rovnakom formate ako `prepare_data.py`, spusti referencnu predikciu (posledny tyzden), zapise `artifacts/smoke/predictions/*.csv` a skontroluje export. Vysledky syntetiky nie su vysledkami experimentu. Pre realne data nastavte v konfiguracii `data.synthetic: false`.
+
+## ConvLSTM a referencna predikcia (APCD-05)
+
+```bash
+python3 -m pip install -r requirements-models.txt
+python3 scripts/train_convlstm.py --config configs/convlstm_smoke.yaml   # syntetika, CPU, par sekund
+python3 scripts/prepare_data.py                                          # realne data
+python3 scripts/train_convlstm.py --config configs/convlstm.yaml         # realny experiment
+python3 scripts/package_experiment.py --config configs/convlstm.yaml     # artifacts/convlstm/experiment.zip
+```
+
+Skript najprv overi rozmery (`[B,4,C,14,18]` -> `[B,14,18]`), maskovanu stratu a jeden krok trenovania, potom trenuje, vyberie epochu podla validacneho MAE a zapise `convlstm_<split>.csv` aj `persistence_last_week_<split>.csv` pre rovnake `sample_id`, bunky a horizont. Podrobnosti: [docs/convlstm.md](docs/convlstm.md).
 
 ## Export predikcii
 

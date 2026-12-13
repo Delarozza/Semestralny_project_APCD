@@ -1,4 +1,4 @@
-# Zavislosti trenovania modelov (APCD-05 az APCD-08). Pre CPU nainstalujte torch z CPU indexu:
+# Zavislosti trenovania modelov (APCD-05 az APCD-08); ConvLSTM (APCD-05) potrebuje iba torch. Pre CPU nainstalujte torch z CPU indexu:
 #   python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 -r requirements.txt
 torch>=2.2

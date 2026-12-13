@@ -1,0 +1,25 @@
+# ConvLSTM a referencna predikcia na realnych datach (po scripts/prepare_data.py).
+#   python3 scripts/train_convlstm.py --config configs/convlstm.yaml
+seed: 0
+device: cpu
+data:
+  synthetic: false
+  data_dir: artifacts/data
+  n_weeks: 60                 # len pre syntetiku
+model:
+  hidden_channels: [32, 32]
+  kernel_size: 3
+  dropout: 0.0
+train:
+  epochs: 40
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  loss: mse                   # mse | huber
+  patience: 8                 # zastavenie po N epochach bez zlepsenia validacneho MAE
+output_dir: artifacts/convlstm            # vahy, metriky, kopia konfiguracie
+predictions_dir: artifacts/predictions    # <model>_<split>.csv podla docs/data_contract.md
+splits: [validation, test]
+reference:
+  name: persistence_last_week
