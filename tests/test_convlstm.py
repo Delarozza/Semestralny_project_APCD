@@ -118,6 +118,32 @@ class ConvLSTMTest(unittest.TestCase):
             self.assertTrue((Path(tmp) / "out/metrics.json").exists())
             self.assertTrue((Path(tmp) / "out/run.json").exists())
 
+    def test_selection_uses_validation_and_is_reproducible(self):
+        import json
+        import select_convlstm
+        import train_convlstm
+        with tempfile.TemporaryDirectory() as tmp:
+            text = (ROOT / "configs/convlstm_search_smoke.yaml").read_text()
+            text = text.replace("artifacts/convlstm_search_smoke", f"{tmp}/out").replace("epochs: 3", "epochs: 2")
+            config = Path(tmp) / "search.yaml"
+            config.write_text(text)
+            select_convlstm.main(["--config", str(config)])
+            info = json.loads((Path(tmp) / "out/selection.json").read_text())
+            best = min(info["candidates"], key=lambda c: (c["validation_mae"], c["parameters"]))
+            self.assertEqual(info["selected"], best["name"])
+            self.assertEqual(info["seed"], 0)
+            self.assertIn("total_seconds", info)
+            self.assertIn("hardware", info)
+            # zopakovanie z ulozenej konfiguracie da rovnake testovacie predikcie
+            train_convlstm.main(["--config", str(Path(tmp) / "out/config_selected.yaml")])
+            self.assertEqual((Path(tmp) / "out/predictions/convlstm_test.csv").read_bytes(),
+                             (Path(tmp) / "out/repro/predictions/convlstm_test.csv").read_bytes())
+
+    def test_merge_overrides_nested(self):
+        from select_convlstm import merge
+        merged = merge({"model": {"a": 1, "b": 2}, "x": 1}, {"model": {"b": 3}})
+        self.assertEqual(merged, {"model": {"a": 1, "b": 3}, "x": 1})
+
     def test_check_same_rows_detects_mismatch(self):
         from apcd.export import build_predictions
         frame = build_predictions(self.dataset, "test", self.dataset.reference_prediction)

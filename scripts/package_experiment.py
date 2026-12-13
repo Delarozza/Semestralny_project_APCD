@@ -29,7 +29,7 @@ def main():
         raise SystemExit(f"Chyba {output / 'metrics.json'}; najprv spustite scripts/train_convlstm.py")
 
     files = [(args.config, "config.yaml")]
-    files += [(output / n, n) for n in ("metrics.json", "run.json") if (output / n).exists()]
+    files += [(output / n, n) for n in ("metrics.json", "run.json", "selection.json", "config_selected.yaml") if (output / n).exists()]
     files += [(p, f"predictions/{p.name}") for p in sorted(predictions.glob("*.csv"))]
     if args.with_weights:
         files += [(p, p.name) for p in sorted(output.glob("*.pt"))]

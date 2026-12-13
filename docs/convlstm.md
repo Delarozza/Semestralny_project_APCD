@@ -67,3 +67,16 @@ Pri rovnakom seede, datach a CPU vzniknu rovnake predikcie (overuje `tests/test_
 - Syntetika overuje iba format a spustenie; jej metriky nie su vysledkom experimentu.
 - Hyperparametre v `configs/convlstm.yaml` su vychodzie a nie su vyladene na realnych datach.
 - Porovnanie podla pocasia a poziarnych podmienok je ulohou APCD-09, nie tejto.
+
+## Vyber a finalne trenovanie (APCD-06)
+
+`scripts/select_convlstm.py` vezme zaklad konfiguracie a zoznam `candidates` (prepisuju hodnoty zakladu) z `configs/convlstm_search.yaml`. Pre kazdeho kandidata: kontrola, trenovanie s vyberom epochy podla validacneho MAE, validacne MAE a RMSE. Vitaz ma najnizsie validacne MAE, pri zhode mensi pocet parametrov. Testovacia mnozina sa pouzije az na export a metriky vitaza.
+
+| Subor v `artifacts/convlstm_final/` | Obsah |
+| --- | --- |
+| `selection.json` | vsetci kandidati, pravidlo vyberu, vitaz, seed, uplne parametre, testovacie metriky, cas (`train_seconds` kandidatov, `total_seconds`), hardver a verzie |
+| `config_selected.yaml` | uplna konfiguracia vitaza; vstup pre `train_convlstm.py` |
+| `convlstm_best.pt` | vahy vitaza (nie v Gite) |
+| `metrics.json` | MAE a RMSE ConvLSTM a referencie na validacii a teste |
+
+Testovacie predikcie: `artifacts/predictions/convlstm_test.csv` v rovnakom formate a nad rovnakymi riadkami ako `persistence_last_week_test.csv`.

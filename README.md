@@ -78,6 +78,21 @@ python3 scripts/package_experiment.py --config configs/convlstm.yaml     # artif
 
 Skript najprv overi rozmery (`[B,4,C,14,18]` -> `[B,14,18]`), maskovanu stratu a jeden krok trenovania, potom trenuje, vyberie epochu podla validacneho MAE a zapise `convlstm_<split>.csv` aj `persistence_last_week_<split>.csv` pre rovnake `sample_id`, bunky a horizont. Podrobnosti: [docs/convlstm.md](docs/convlstm.md).
 
+## Finalne trenovanie a vyber modelu (APCD-06)
+
+```bash
+python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu   # alebo: pip install torch
+python3 -m pip install -r requirements.txt
+python3 scripts/prepare_data.py                                                  # raz, vytvori artifacts/data/
+python3 scripts/select_convlstm.py --config configs/convlstm_search.yaml
+```
+
+Skript natrenuje kandidatov z `configs/convlstm_search.yaml` a vyberie ten s najnizsim validacnym MAE (test sa na vyber nepouziva). Zapise testovacie predikcie `artifacts/predictions/convlstm_test.csv` (a `persistence_last_week_test.csv`), vybranu konfiguraciu `artifacts/convlstm_final/config_selected.yaml`, vahy, metriky a `selection.json` s parametrami, seedom, casom trenovania a udajmi o hardveri. Overenie bez realnych dat: `python3 scripts/select_convlstm.py --config configs/convlstm_search_smoke.yaml`.
+
+Zopakovanie vybraneho modelu: `python3 scripts/train_convlstm.py --config artifacts/convlstm_final/config_selected.yaml` (predikcie sa zapisu do `artifacts/convlstm_final/repro/`).
+
+**Seed a hardver.** Pociatocny seed generatora nahodnych cisel je `seed: 0` v konfiguracii. Pri rovnakych datach, verzii torch a CPU vzniknu rovnake predikcie. Iny pocet vlakien, ina verzia torch alebo GPU mozu zmenit posledne desatinne miesta. Trenovanie je lahke: okolo 110 trenovacich okien `[4, 16, 14, 18]`, bez GPU. Na 2 jadrach CPU trva jedna epocha modelu 32+32 okolo pol sekundy (merane na syntetike rovnakej velkosti), cely vyber styroch kandidatov teda rata v minutach. Nastavenie `device: cuda` je mozne, ale nie je potrebne. Spracovanie CSV v `prepare_data.py` je pomalsie a potrebuje dost RAM pre velke CSV, preto sa cita po castiach.
+
 ## Export predikcii
 
 Kazdy model zapise tabulku `sample_id, target_time, cell_id, horizon, y_true, y_pred, mask` cez `apcd.export.build_predictions` a pred odovzdanim ju skontroluje cez `validate_predictions`. Podrobnosti su v [data_contract.md](docs/data_contract.md#export-predikcii).
