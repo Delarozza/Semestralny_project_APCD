@@ -1,0 +1,11 @@
+# Konfiguracia overenia spustenia na CPU so syntetickymi datami.
+seed: 0
+device: cpu
+data:
+  synthetic: true            # false -> pouzije sa data_dir z prepare_data.py
+  data_dir: artifacts/data
+  n_weeks: 60                # len pre syntetiku
+output_dir: artifacts/smoke
+splits: [validation, test]
+reference:
+  name: persistence_last_week
