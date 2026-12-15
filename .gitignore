@@ -1,6 +1,6 @@
 # Surove data (stahuju sa lokalne, do Gitu nepatria)
-Wildfire_Dataset.csv/
-wildlife_all_mammals_observations.csv/
+/Wildfire_Dataset.csv
+/wildlife_all_mammals_observations.csv
 *.csv.zip
 
 # Vygenerovane vystupy a vahy modelov

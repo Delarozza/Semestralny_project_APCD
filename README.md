@@ -102,3 +102,25 @@ Kazdy model zapise tabulku `sample_id, target_time, cell_id, horizon, y_true, y_
 Pre oba modely pouzijeme rovnake priznaky, cielovu premennu, horizont, testovacie priklady a masku. ConvLSTM pracuje s mriezkou a GConvLSTM s grafom z tych istych buniek. Modely vyberame na validacnej mnozine. Vysledky modelov porovname aj s jednoduchou predikciou z posledneho tyzdna. Pre ciselny ciel uvedieme MAE a RMSE celkovo aj podla pocasia a dostupnych poziarnych podmienok. Pri kazdej skupine uvedieme pocet prikladov.
 
 Na odovzdanie pripravime kod, konfiguracie, prikazy na zopakovanie experimentov, tabulky metrik, grafy a spravu so zisteniami a obmedzeniami.
+
+## GConvLSTM, graf a porovnanie (APCD-07 až APCD-09)
+
+Po priprave spolocnych dat:
+
+```bash
+python3 scripts/build_graph.py
+python3 scripts/select_convlstm.py --config configs/convlstm_search.yaml
+python3 scripts/train_gconvlstm.py --config configs/gconvlstm.yaml
+python3 scripts/evaluate_models.py
+python3 -m unittest discover -s tests -v
+```
+
+GConvLSTM pracuje s tymi istymi 252 bunkami (4-susedstvo, 472 neorientovanych hran).
+Model je implementovany priamo v PyTorch; PyTorch Geometric nie je potrebny.
+Vyber modelu prebieha na validacii. Skript vyhodnotenia kontroluje zhodu testovacich
+riadkov a vypocita MAE a RMSE celkovo, podla poziaru, pocasia aj ich krizovych skupin
+s poctom platnych buniek. Vystupy a automaticka sprava sa vytvaraju v
+`artifacts/evaluation/`.
+
+- [Graf, GConvLSTM, prikazy a smoke test](docs/gconvlstm.md)
+- [Zaverecna sprava a realne vysledky](docs/final_report.md)

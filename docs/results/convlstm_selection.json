@@ -1,0 +1,140 @@
+{
+  "command": "python3 scripts/select_convlstm.py --config convlstm_search.yaml",
+  "selection_rule": "najnizsie validacne MAE (povodne jednotky, pod maskou); pri zhode menej parametrov",
+  "selected": "medium_huber",
+  "seed": 0,
+  "candidates": [
+    {
+      "name": "small_mse",
+      "overrides": {
+        "model": {
+          "hidden_channels": [
+            16,
+            16
+          ]
+        }
+      },
+      "parameters": 37009,
+      "best_epoch": 19,
+      "epochs_run": 27,
+      "train_seconds": 10.2,
+      "validation_mae": 0.7310802150680092,
+      "validation_rmse": 1.66133283096884
+    },
+    {
+      "name": "medium_mse",
+      "overrides": {
+        "model": {
+          "hidden_channels": [
+            32,
+            32
+          ]
+        }
+      },
+      "parameters": 129313,
+      "best_epoch": 19,
+      "epochs_run": 27,
+      "train_seconds": 18.99,
+      "validation_mae": 0.7197488147908399,
+      "validation_rmse": 1.5808401632492726
+    },
+    {
+      "name": "medium_huber",
+      "overrides": {
+        "model": {
+          "hidden_channels": [
+            32,
+            32
+          ]
+        },
+        "train": {
+          "loss": "huber"
+        }
+      },
+      "parameters": 129313,
+      "best_epoch": 19,
+      "epochs_run": 27,
+      "train_seconds": 17.26,
+      "validation_mae": 0.7104805899891825,
+      "validation_rmse": 1.598033824990653
+    },
+    {
+      "name": "medium_dropout",
+      "overrides": {
+        "model": {
+          "hidden_channels": [
+            32,
+            32
+          ],
+          "dropout": 0.2
+        }
+      },
+      "parameters": 129313,
+      "best_epoch": 15,
+      "epochs_run": 23,
+      "train_seconds": 14.64,
+      "validation_mae": 0.7125313555604852,
+      "validation_rmse": 1.597320188434794
+    }
+  ],
+  "final_parameters": {
+    "seed": 0,
+    "device": "cpu",
+    "data": {
+      "synthetic": false,
+      "data_dir": "artifacts/data",
+      "n_weeks": 60
+    },
+    "model": {
+      "hidden_channels": [
+        32,
+        32
+      ],
+      "kernel_size": 3,
+      "dropout": 0.0
+    },
+    "train": {
+      "epochs": 40,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "loss": "huber",
+      "patience": 8
+    },
+    "output_dir": "artifacts/convlstm_final/repro",
+    "predictions_dir": "artifacts/convlstm_final/repro/predictions",
+    "splits": [
+      "validation",
+      "test"
+    ],
+    "reference": {
+      "name": "persistence_last_week"
+    }
+  },
+  "test_metrics": {
+    "convlstm": {
+      "n": 3604,
+      "mae": 0.8260219064225897,
+      "rmse": 2.105923840499002
+    },
+    "persistence_last_week": {
+      "n": 3604,
+      "mae": 0.9006659267480577,
+      "rmse": 2.0223501454960244
+    }
+  },
+  "total_seconds": 62.48,
+  "hardware": {
+    "device": "cpu",
+    "cpu_count": 8,
+    "torch_threads": 2,
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "versions": {
+    "python": "3.9.6",
+    "torch": "2.8.0",
+    "numpy": "2.0.2"
+  }
+}
