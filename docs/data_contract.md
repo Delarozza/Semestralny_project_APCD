@@ -38,6 +38,35 @@ Historicke priznaky zahrnaju pocet zaznamov, priznak a dostupnost poziaru, pocet
 
 Prve styri tyzdne kazdeho bloku tvoria historiu. Vstupne ani cielove tyzdne sa medzi blokmi neprekryvaju. Priznaky z cieloveho tyzdna sa pouzivaju iba na spatne zoskupenie metrik. Cielova hodnota ostava v povodnych jednotkach.
 
+## Export predikcii
+
+Kazdy model (referencna predikcia, ConvLSTM, GConvLSTM) zapisuje jeden CSV subor na mnozinu do `artifacts/predictions/<model>_<split>.csv`. Subor ma jeden riadok na dvojicu (predikovany tyzden, bunka), teda `pocet_prikladov × 252` riadkov, vratane buniek mimo masky.
+
+| Stlpec | Typ | Vyznam |
+| --- | --- | --- |
+| `sample_id` | text | Rovnaky ako v `splits.csv` (datum pondelka cieloveho tyzdna). |
+| `target_time` | text `YYYY-MM-DD` | Pondelok predikovaneho tyzdna. |
+| `cell_id` | int 0–251 | `row * 18 + col`. |
+| `horizon` | int | Horizont v tyzdnoch (zatial vzdy 1). |
+| `y_true` | float | Skutocny pocet zaznamov, povodne jednotky, nikdy `NaN`. |
+| `y_pred` | float | Predikcia v povodnych jednotkach (po spatnej denormalizacii), nezaporna, nikdy `NaN`. |
+| `mask` | bool | `True`, ak sa bunka zapocita do metrik (`target_mask`). |
+
+Metriky (MAE, RMSE, skupiny podla pocasia a poziaru) pocitaju iba riadky s `mask = True`. Tato mnozina riadkov musi byt pre vsetky modely rovnaka. Kontrolu robi `apcd.export.validate_predictions`: stlpce a ich poradie, pocet riadkov, unikatnost `(sample_id, cell_id)`, zhodu `y_true` a `mask` s `dataset.npz`, konecnost a nezapornost `y_pred`.
+
+Kod na nacitanie okien (`apcd.data.Dataset`) vracia pre ConvLSTM `[4, C, 14, 18]` a pre GConvLSTM `[4, 252, C]` s poradim uzlov podla `cell_id`.
+
+## Overenie spustenia
+
+Na syntetickych datach (bez realnych CSV, bez GPU):
+
+```bash
+python3 scripts/smoke_cpu.py --config configs/smoke.yaml
+python3 -m unittest tests.test_export -v
+```
+
+Syntetika sluzi iba na kontrolu formatu a spustenia. Surove data, vygenerovane artefakty a vahy modelov sa do Gitu neukladaju (`.gitignore`).
+
 ## Kontrola pripravenych dat
 
 Po vytvoreni predvolenych vystupov spustite:

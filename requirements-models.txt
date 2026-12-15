@@ -1,0 +1,5 @@
+# Zavislosti trenovania modelov (APCD-05 az APCD-08).
+# ConvLSTM aj GConvLSTM pouzivaju priamo PyTorch.
+# Pre CPU na Linuxe: python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch>=2.2

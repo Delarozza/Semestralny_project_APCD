@@ -1,0 +1,74 @@
+{
+  "fire": {
+    "rows": 9509925,
+    "valid_coordinates_and_date": 9509925,
+    "region_period_rows": 243020,
+    "unknown_labels": 0,
+    "duplicate_selected_rows": 28,
+    "missing_weather": {
+      "pr": 0,
+      "rmax": 0,
+      "tmmx": 0,
+      "vs": 0,
+      "vpd": 0,
+      "erc": 0
+    },
+    "conflicting_point_day_labels": 15,
+    "retained_point_days": 242977
+  },
+  "wildlife": {
+    "rows": 1032896,
+    "valid_coordinates_and_date": 1032896,
+    "region_period_rows": 35785,
+    "missing_ids": 0,
+    "duplicate_ids": 0,
+    "missing_public_accuracy": 0,
+    "excluded_low_precision_or_obscured": 3990,
+    "retained_records": 31795,
+    "top_taxa": {
+      "Odocoileus hemionus columbianus": 4469,
+      "Sciurus carolinensis": 2981,
+      "Sylvilagus floridanus": 2081,
+      "Phoca vitulina richardii": 1457,
+      "Tamiasciurus douglasii": 1437
+    }
+  },
+  "coverage": {
+    "0.25": {
+      "fire_cells": 27472,
+      "wildlife_cells": 12808,
+      "overlap": 2301,
+      "overlap_with_fire": 278,
+      "overlap_without_fire": 2023,
+      "wildlife_records_in_overlap": 4210
+    },
+    "0.5": {
+      "fire_cells": 16975,
+      "wildlife_cells": 8715,
+      "overlap": 3836,
+      "overlap_with_fire": 607,
+      "overlap_without_fire": 3229,
+      "wildlife_records_in_overlap": 11988
+    },
+    "1.0": {
+      "fire_cells": 7677,
+      "wildlife_cells": 4952,
+      "overlap": 3531,
+      "overlap_with_fire": 983,
+      "overlap_without_fire": 2548,
+      "wildlife_records_in_overlap": 22649
+    }
+  },
+  "windows": {
+    "test": 47,
+    "train": 109,
+    "validation": 22
+  },
+  "target_cells_by_split": {
+    "test": 3604,
+    "train": 10574,
+    "validation": 1537
+  },
+  "paired_cell_months": 811,
+  "paired_difference_in_mean_weekly_registrations": 0.022400328812166043
+}

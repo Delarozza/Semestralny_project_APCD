@@ -1,0 +1,32 @@
+# Finalny vyber na realnych datach, po scripts/prepare_data.py.
+seed: 0
+device: cpu
+threads: 2
+data:
+  synthetic: false
+  data_dir: artifacts/data
+  n_weeks: 60
+model:
+  hidden_channels: [32, 32]
+  connectivity: 4
+  order: 2
+  dropout: 0.0
+train:
+  epochs: 40
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  loss: mse
+  patience: 8
+output_dir: artifacts/gconvlstm_final
+predictions_dir: artifacts/predictions
+splits: [validation, test]
+candidates:
+  - name: small_mse
+    model: {hidden_channels: [16, 16]}
+  - name: medium_mse
+  - name: medium_huber
+    train: {loss: huber}
+  - name: medium_dropout
+    model: {dropout: 0.2}

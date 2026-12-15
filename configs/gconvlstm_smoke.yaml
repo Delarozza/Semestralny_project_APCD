@@ -1,0 +1,28 @@
+# Rychla kontrola, vyhradne synteticke data; vysledky nie su realny experiment.
+seed: 0
+device: cpu
+threads: 2
+data:
+  synthetic: true
+  data_dir: artifacts/data
+  n_weeks: 60
+model:
+  hidden_channels: [8, 8]
+  connectivity: 4
+  order: 2
+  dropout: 0.0
+train:
+  epochs: 3
+  batch_size: 8
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  loss: mse
+  patience: null
+output_dir: artifacts/gconvlstm_smoke
+predictions_dir: artifacts/gconvlstm_smoke/predictions
+splits: [validation, test]
+candidates:
+  - name: tiny
+    model: {hidden_channels: [4, 4]}
+  - name: small

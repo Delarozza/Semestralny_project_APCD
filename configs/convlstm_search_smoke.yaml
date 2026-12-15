@@ -1,0 +1,31 @@
+# Rychla kontrola vyberu ConvLSTM na CPU so syntetickymi datami (bez realnych CSV).
+#   python3 scripts/select_convlstm.py --config configs/convlstm_search_smoke.yaml
+# Vysledky syntetiky nie su vysledkami experimentu.
+seed: 0
+device: cpu
+data:
+  synthetic: true
+  data_dir: artifacts/data
+  n_weeks: 60
+model:
+  hidden_channels: [8, 8]
+  kernel_size: 3
+  dropout: 0.0
+train:
+  epochs: 3
+  batch_size: 8
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  loss: mse
+  patience: null
+output_dir: artifacts/convlstm_search_smoke
+predictions_dir: artifacts/convlstm_search_smoke/predictions
+splits: [validation, test]
+reference:
+  name: persistence_last_week
+candidates:
+  - name: tiny
+    model: {hidden_channels: [4, 4]}
+  - name: small
+    model: {hidden_channels: [8, 8]}
